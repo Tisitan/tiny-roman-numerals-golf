@@ -1,12 +1,12 @@
-import os
-counts = {}
+dist = {}
 
-for n in range(1,4000):
-    value = n*'I'
-    for number, next, name in'IVX XLC CDM'.split(): value = value.replace(number+number+number+number+number, next).replace(next+next, name).replace(next+number+number+number+number, number+name).replace(number+number+number+number, number+next)
-    counts[value] = n
-    counts[str(n)] = value
-for n in os.listdir('/input'):
-    value = open('/output/'+n [: -2]+'out','w')
-    for name in open('/input/'+n):
-        if name.strip(): print(counts.get(name.strip(),'INVALID'), file = value)
+for row in range(1,4000):
+    node = row*'I'
+    for number, name, n in'XVI','CLX','MDC': node = node.replace( n+ n+ n+ n+ n+ n+ n+ n+ n+ n, number).replace( n+ n+ n+ n+ n+ n+ n+ n+ n, n+ number).replace( n+ n+ n+ n+ n, name).replace( n+ n+ n+ n, n+ name)
+    dist[node] = row
+    dist[str(row)] = node
+import os
+for row in os.scandir('/input'):
+    node = open(row.path.replace('in','out'),'w')
+    for row in open(row):
+        if row.strip(): print(dist.get(row.strip(),'INVALID'), file = node)
